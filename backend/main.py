@@ -86,6 +86,8 @@ def warm_up_runtime():
     """Preload heavy ML modules so first recommendation request is faster."""
     try:
         import ml.predict  # noqa: F401
+import utils.transport
+import utils.session
         logger.info("ML prediction module preloaded")
     except Exception as exc:
         logger.warning("ML preload skipped: %s", exc)
